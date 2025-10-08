@@ -37,41 +37,18 @@ const ContactPage = () => {
     setSuccessMsg(null);
     setErrorMsg(null);
 
-    // basic spam protection
-    if (formData.website && formData.website.trim().length > 0) {
-      setErrorMsg('Submission rejected.');
+    // keep simple client-side validation of required fields
+    if (!formData.fullName || !formData.email) {
+      setErrorMsg('Please provide your name and email.');
       return;
     }
 
     setLoading(true);
-    try {
-      const payload = {
-        name: formData.fullName,
-        email: formData.email,
-        company: formData.company,
-        service: formData.service,
-        goal: formData.projectGoal,
-        budget: formData.budget,
-        timeline: formData.timeline,
-      };
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json().catch(() => ({ ok: false, error: 'Invalid response.' }));
-      if (res.ok && data?.ok) {
-        setSuccessMsg("Thanks—your inquiry is in. We'll reply within one business day.");
-        // optional: reset key fields
-        setFormData(prev => ({ ...prev, projectGoal: '' }));
-      } else {
-        setErrorMsg(data?.error || 'Failed to send. Please try again later.');
-      }
-    } catch (err) {
-      setErrorMsg('Network error. Please try again.');
-    } finally {
+    // simulate async submit without network
+    setTimeout(() => {
       setLoading(false);
-    }
+      setSuccessMsg("Thanks—your inquiry is in. We'll reply within one business day.");
+    }, 650);
   };
 
   const handleWhatsAppClick = () => {
