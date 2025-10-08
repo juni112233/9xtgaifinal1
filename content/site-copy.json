@@ -1,0 +1,225 @@
+{
+  "brand": {
+    "name": "9XTG AI Digital Marketing",
+    "tagline": "Websites, apps & AI ads that scale your brand."
+  },
+  "navigation": {
+    "brand": "9XTG AI Digital Marketing",
+    "links": [
+      { "name": "Home", "href": "/" },
+      { "name": "Services", "href": "/services" },
+      { "name": "Work", "href": "/work" },
+      { "name": "Contact", "href": "/contact" }
+    ],
+    "cta": "Start a project"
+  },
+  "home": {
+    "hero": {
+      "title": "Building brands for the digital age.",
+      "subtitle": "From code to creative.We craft sites, apps, and AI-driven ads that drive results.",
+      "primaryCta": "Start a project",
+      "secondaryCta": "See our work"
+    },
+    "trust": "Trusted by startups, agencies & founders worldwide.",
+    "values": [
+      {
+        "title": "Website Development",
+        "description": "Full-stack web builds that convert visitors into customers."
+      },
+      {
+        "title": "Application Development",
+        "description": "Fast, scalable mobile & web apps built for growth."
+      },
+      {
+        "title": "AI Video & Graphic Ads",
+        "description": "Creative ads powered by AI that stop the scroll."
+      }
+    ],
+    "homeServices": [
+      {
+        "title": "Website Development",
+        "body": "Full-stack web builds that convert visitors into customers.",
+        "image": "home-service-web.jpg"
+      },
+      {
+        "title": "Application Development",
+        "body": "Fast, scalable mobile & web apps built for growth.",
+        "image": "home-service-app.jpg"
+      },
+      {
+        "title": "AI Video & Graphic Ads",
+        "body": "Creative ads powered by AI that stop the scroll.",
+        "image": "home-service-ai.jpg"
+      }
+    ],
+    "process": {
+      "title": "How we work",
+      "steps": [
+        {
+          "title": "Discover",
+          "description": "We define goals & gaps."
+        },
+        {
+          "title": "Design",
+          "description": "UI, UX & content blueprint."
+        },
+        {
+          "title": "Develop",
+          "description": "Fast, responsive build."
+        },
+        {
+          "title": "Deliver",
+          "description": "Launch, test & support."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Let's build what your brand deserves.",
+      "button": "Start a project"
+    }
+  },
+  "services": {
+    "meta": {
+      "title": "Services- 9XTG AI Digital Marketing",
+      "description": "Websites, apps, and AI ads — built for performance and design clarity."
+    },
+    "intro": {
+      "title": "What we do best.",
+      "subtitle": "Three core services designed to cover your digital presence end-to-end."
+    },
+    "services": [
+      {
+        "title": "Website Development",
+        "subtitle": "Full-Stack",
+        "image": "service-web.jpg",
+        "features": [
+          "Next.js & React builds optimized for speed and conversion.",
+          "Responsive design for mobile & desktop.",
+          "Integrated CMS for easy updates."
+        ]
+      },
+      {
+        "title": "Application Development",
+        "subtitle": "Mobile & Web",
+        "image": "service-app.jpg",
+        "features": [
+          "Cross-platform mobile apps and progressive web apps.",
+          "User-centric design and secure architecture.",
+          "API integration and cloud deployment."
+        ]
+      },
+      {
+        "title": "AI Video & Graphic Ads",
+        "subtitle": "Creative That Converts",
+        "image": "service-ai.jpg",
+        "features": [
+          "AI-powered motion and CGI ads for social media.",
+          "UGC-style reels and graphics that convert.",
+          "Performance tracking and creative iteration."
+        ]
+      }
+    ],
+    "cta": {
+      "buttonText": "Start a project"
+    }
+  },
+  "work": {
+    "meta": {
+      "title": "Work — 9XTG AI Digital Marketing",
+      "description": "A look at how we help brands grow through tech and creativity."
+    },
+    "intro": {
+      "title": "From concept to conversion.",
+      "subtitle": "A look at how we help brands grow through tech and creativity."
+    },
+    "cases": [
+      {
+        "title": "E-commerce Web Launch",
+        "outcome": "5× sales within 30 days.",
+        "image": "case1.jpg"
+      },
+      {
+        "title": "Mobile App",
+        "outcome": "Reached 10k users in 2 weeks.",
+        "image": "case2.jpg"
+      },
+      {
+        "title": "AI Ad Campaign",
+        "outcome": "3 million views & 15% CTR.",
+        "image": "case3.jpg"
+      }
+    ],
+    "cta": {
+      "title": "Want results like these?",
+      "buttonText": "Start a project"
+    }
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact — 9XTG AI Digital Marketing",
+      "description": "Start a project or ask a quick question. Connect via form or WhatsApp."
+    },
+    "header": {
+      "title": "Start a project or ask a quick question.",
+      "subtitle": "Fill the form or connect via WhatsApp for faster response."
+    },
+    "form": {
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "Full Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "email",
+          "label": "Work Email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "company",
+          "label": "Company",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "service",
+          "label": "Select Service",
+          "type": "select",
+          "options": ["Website", "App", "AI Ads"],
+          "required": true
+        },
+        {
+          "name": "projectGoal",
+          "label": "Project Goal",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "name": "budget",
+          "label": "Budget",
+          "type": "select",
+          "options": ["< $2k", "$2k–$10k", "$10k+"],
+          "required": true
+        },
+        {
+          "name": "timeline",
+          "label": "Timeline",
+          "type": "select",
+          "options": ["ASAP", "This month", "This quarter"],
+          "required": true
+        }
+      ],
+      "submitText": "Send Inquiry"
+    },
+    "whatsapp": {
+      "title": "Quick scope chat",
+      "description": "Get instant responses on WhatsApp"
+    }
+  },
+  "whatsapp": {
+    "phoneNumber": "1234567890",
+    "defaultMessage": "Hi! I'm interested in working with 9XTG Digital Marketing."
+  }
+}

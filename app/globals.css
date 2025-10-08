@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+
+/* Marquee animation utilities */
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* gentle scale for optional zoom effects */
+@keyframes slow-zoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* Base marquee utilities */
+.marquee {
+  animation: marquee-x 30s linear infinite;
+  will-change: transform;
+}
+.marquee-slow {
+  animation-duration: 45s;
+}
+.marquee-reverse {
+  animation: marquee-x 30s linear infinite reverse;
+  will-change: transform;
+}
+
+/* Soft pulsing animation for hero flare */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.85; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+/* micro pulse for subtle breathing */
+@keyframes microPulse { 0%,100% { opacity:.9 } 50% { opacity:1 } }
+.pulse-micro { animation: microPulse 5s ease-in-out infinite; }
+
+@keyframes hueShift {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.animate-spin-slow { animation: spin 35s linear infinite; }
+.hue-shift-slower { animation: hueShift 60s linear infinite; }
+
+/* Nebula drifts for final CTA */
+@keyframes nebula {
+  0% { transform: translate3d(0,0,0) scale(1); filter: hue-rotate(0deg); }
+  50% { transform: translate3d(0,-10px,0) scale(1.03); filter: hue-rotate(20deg); }
+  100% { transform: translate3d(0,0,0) scale(1); filter: hue-rotate(0deg); }
+}
+.animate-nebula-slow { animation: nebula 14s ease-in-out infinite; }
+.animate-nebula-slower { animation: nebula 20s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nebula-slow, .animate-nebula-slower, .animate-spin-slow, .hue-shift-slower, .pulse-micro { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .marquee-reverse, .marquee-slow {
+    animation: none !important;
+  }
+}
+
+  body {
+    @apply bg-white text-gray-900;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+
+  button, a, input, select, textarea {
+    min-height: 44px;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    word-wrap: break-word;
+  }
+}
+
+/* Floating particles (soft drift) */
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-10px, -32px, 0) scale(1.02);
+  }
+}
+.particle-anim {
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-anim {
+    animation: none !important;
+  }
+}
+
+/* Light waterfall utilities */
+@keyframes beamFlow {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 400%; }
+}
+@keyframes pulseLight {
+  0%,100% { opacity: .85; }
+  50% { opacity: 1; }
+}
+.light-waterfall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(99,102,241,0.30) 0%,
+    rgba(168,85,247,0.35) 40%,
+    rgba(236,72,153,0.25) 70%,
+    rgba(99,102,241,0.20) 100%);
+  background-size: 100% 400%;
+  mix-blend-mode: screen;
+  filter: blur(40px);
+  animation: beamFlow 25s linear infinite, pulseLight 12s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-waterfall::before { animation: none !important; }
+}
+
+/* True Waterfall Beam */
+@keyframes beamPulse { 0%,100% { opacity:.85 } 50% { opacity:1 } }
+.waterfall-beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(180deg,
+    rgba(99,102,241,0.36) 0%,
+    rgba(168,85,247,0.38) 40%,
+    rgba(236,72,153,0.32) 70%,
+    rgba(99,102,241,0.28) 100%);
+  background-size: 100% 300%;
+  filter: blur(36px);
+  mix-blend-mode: screen;
+  animation: beamFlow 22s linear infinite, beamPulse 10s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .waterfall-beam::before { animation: none !important; }
+}
+
+/* Bloom-on-hit for each image card */
+.beam-hit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px 180px at var(--beam-x,50%) 40%,
+    rgba(236,72,153,0.25), rgba(168,85,247,0.20) 40%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;
+}
+.beam-hit.beam-hit--active::after { opacity: 1; }
+
+/* Service card bloom (unified class) */
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px 180px at var(--beam-x,50%) 40%,
+    rgba(236,72,153,0.30), rgba(139,92,246,0.20) 40%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .8s ease;
+  pointer-events: none;
+}
+.service-card.active::after { opacity: 1; }
+
+@keyframes flowtrail {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Optional liquid shimmer for the beam */
+@keyframes shimmer { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+.shimmer-slow { animation: shimmer 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .shimmer-slow { animation: none !important; } }
+
+/* Service card mask + bloom (in-front interaction) */
+.service-card { position: relative; overflow: hidden; }
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px 180px at 50% 40%,
+    rgba(236,72,153,0.45), rgba(139,92,246,0.35) 40%, transparent 70%);
+  mix-blend-mode: screen;
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.service-card.active::before { opacity: 1; }
+/* Pro service-card mask + shimmer */
+.service-card { position: relative; overflow: hidden; --beam-x: 50%; }
+.service-card::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(260px 180px at var(--beam-x) 40%,
+    rgba(236,72,153,0.45), rgba(139,92,246,0.35) 35%, rgba(99,102,241,0.22) 60%, transparent 72%);
+  mix-blend-mode: screen; filter: blur(16px); opacity:0; transition: opacity .45s ease; pointer-events:none;
+}
+.service-card.svc-hit::before { opacity:1; }
+.service-card::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.08) 35%, transparent 70%);
+  mix-blend-mode: screen; opacity:0; transition: opacity .45s ease;
+}
+.service-card.svc-hit::after { opacity:.6; }
+/* Work card subtle front glow on hover */
+.work-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px 180px at 50% 40%, rgba(236,72,153,0.20), rgba(139,92,246,0.16) 40%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.work-card:hover::before { opacity: 1; }
+/* Label shimmer (reduced-motion safe) */
+@keyframes labelShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.label-shimmer {
+  background-image: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.55), rgba(255,255,255,0.15));
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: labelShimmer 3.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .label-shimmer { animation: none !important; } }
